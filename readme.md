@@ -1,62 +1,51 @@
-# ESP32 Datasheet RAG Chatbot
+# 🤖 Agentic AI Assistant
 
-## Overview
+An intelligent AI assistant built using **Streamlit**, **LangChain**, and **Ollama** that leverages Agentic AI principles to answer user queries using a locally hosted Large Language Model (LLM).
 
-The ESP32 Datasheet RAG Chatbot is a Retrieval-Augmented Generation (RAG) application that allows users to ask questions about the ESP32 datasheet in natural language. The chatbot retrieves the most relevant information from the datasheet using semantic search and provides accurate responses based on the document.
+## 🚀 Features
 
-## Features
+- 💬 Interactive chatbot interface with Streamlit
+- 🧠 Powered by LangChain for prompt orchestration
+- 🤖 Uses Ollama to run local LLMs (Gemma 2, Llama 3, Mistral, etc.)
+- ⚡ Fast, lightweight, and privacy-focused
+- 🔄 Modular architecture for easy customization
+- 💻 Runs completely on your local machine
 
-* Load and process the ESP32 datasheet (PDF)
-* Split the document into manageable text chunks
-* Generate embeddings using Sentence Transformers
-* Store embeddings in a FAISS vector database
-* Perform semantic similarity search
-* Retrieve relevant datasheet content for user queries
-* Easy to extend with LLMs such as Gemini, OpenAI, or Ollama
+## 🛠️ Tech Stack
 
-## Technologies Used
+- Python 3.10+
+- Streamlit
+- LangChain
+- LangChain Community
+- Ollama
+- Gemma 2 (or any Ollama-supported model)
 
-* Python
-* LangChain
-* FAISS
-* Hugging Face Sentence Transformers
-* PyPDF
-* VS Code
+## 📂 Project Structure
 
-## Project Structure
-
-```text
-ESP32-RAG-Chatbot/
-│
-├── esp32_datasheet_en.pdf
-├── app.py
-├── requirements.txt
-├── faiss_index/
-├── README.md
-└── myenv/
+```
+agentic-ai/
+│── app.py
+│── requirements.txt
+│── README.md
+└── .gitignore
 ```
 
-## Installation
+## ⚙️ Installation
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/ESP32-RAG-Chatbot.git
+git clone https://github.com/your-username/agentic-ai.git
+cd agentic-ai
 ```
 
-2. Navigate to the project folder:
-
-```bash
-cd ESP32-RAG-Chatbot
-```
-
-3. Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv myenv
 ```
 
-4. Activate the virtual environment:
+### 3. Activate the virtual environment
 
 **Windows**
 
@@ -64,60 +53,92 @@ python -m venv myenv
 myenv\Scripts\activate
 ```
 
-5. Install the required packages:
+**Linux/macOS**
+
+```bash
+source myenv/bin/activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+## 📦 Install Ollama
 
-Run the application:
+Download and install Ollama from:
+
+https://ollama.com/download
+
+Pull the model:
 
 ```bash
-python app.py
+ollama pull gemma2:2b
 ```
 
-Example query:
+Start Ollama:
 
-```text
-What is the maximum CPU frequency of the ESP32?
+```bash
+ollama serve
 ```
 
-The chatbot retrieves the most relevant sections from the ESP32 datasheet using FAISS similarity search.
+## ▶️ Run the Application
 
-## How It Works
+```bash
+streamlit run app.py
+```
 
-1. Load the ESP32 datasheet PDF.
-2. Split the document into text chunks.
-3. Generate vector embeddings.
-4. Store embeddings in a FAISS vector database.
-5. Retrieve the most relevant chunks based on the user's question.
-6. Return the retrieved information (or pass it to an LLM for answer generation).
+The application will be available at:
 
-## Future Improvements
+```
+http://localhost:8501
+```
 
-* Integrate Gemini or OpenAI for answer generation
-* Add a Streamlit web interface
-* Support multiple PDF documents
-* Implement conversational memory
-* Deploy the application on the cloud
+## 💡 How It Works
 
-## Requirements
+1. User enters a question.
+2. Streamlit captures the input.
+3. LangChain formats the prompt.
+4. Ollama processes the prompt using a local LLM.
+5. The AI-generated response is displayed in the web interface.
 
-* Python 3.10+
-* LangChain
-* langchain-community
-* langchain-huggingface
-* langchain-text-splitters
-* sentence-transformers
-* faiss-cpu
-* pypdf
+## 📸 Demo
 
-## Author
+Add screenshots or GIFs here.
+
+```
+screenshots/home.png
+```
+
+## 🔮 Future Improvements
+
+- Multi-Agent Workflow
+- Memory Support
+- RAG Integration
+- PDF Chat
+- Web Search Tools
+- Voice Assistant
+- Conversation History
+- Authentication
+- Docker Deployment
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👨‍💻 Author
 
 **Aditya Jadhav**
 
-## License
-
-This project is intended for educational and learning purposes.
+GitHub: https://github.com/your-admino0023
